@@ -10,8 +10,8 @@ const bricolage = Bricolage_Grotesque({
 });
 
 export const metadata: Metadata = {
-  title: "clone-tabnews-ia",
-  description: "Clone do TabNews feito com Next.js.",
+  title: "Em construção | clone-tabnews-ia",
+  description: "Clone do TabNews em construção, feito com Next.js.",
 };
 
 export default function RootLayout({
