@@ -63,7 +63,7 @@ npm audit                          # vulnerabilidades das dependências
 
 Antes de dar uma mudança por concluída, rode `npm run lint`, `npm run format:check` e `npm run build`.
 
-No commit, o gancho do Husky roda o lint-staged nos arquivos preparados: `eslint --fix` e `prettier --write` em JS e TS, e `prettier --write` em JSON, CSS e Markdown.
+No commit, o gancho do Husky (`.husky/pre-commit`) roda o lint-staged só nos arquivos preparados. Em JS e TS, roda os guardrails com `eslint --fix --max-warnings=0` e depois `prettier --write`. Nos demais arquivos, roda `prettier --write --ignore-unknown`. O que for corrigido automaticamente entra no commit. Se sobrar qualquer erro de lint, o commit é bloqueado e os arquivos voltam ao estado anterior. Não use `git commit --no-verify` (nem `HUSKY=0`) para pular os guardrails.
 
 ## Lint
 
