@@ -40,6 +40,8 @@ eslint.config.mjs     configuração do ESLint (guardrails)
 .prettierignore       arquivos que o Prettier não formata
 .lintstagedrc.mjs     comandos do lint-staged por tipo de arquivo
 .husky/pre-commit     roda o lint-staged antes de cada commit
+.github/workflows/    GitHub Actions (lint.yml: ESLint e Prettier em pull requests)
+.github/dependabot.yml  atualização semanal das actions fixadas por SHA
 .agents/skills/       skills de agentes (com link em .claude/skills/)
 skills-lock.json      origem e versão das skills instaladas
 ```
@@ -64,6 +66,10 @@ npm audit                          # vulnerabilidades das dependências
 Antes de dar uma mudança por concluída, rode `npm run lint`, `npm run format:check` e `npm run build`.
 
 No commit, o gancho do Husky (`.husky/pre-commit`) roda o lint-staged só nos arquivos preparados. Em JS e TS, roda os guardrails com `eslint --fix --max-warnings=0` e depois `prettier --write`. Nos demais arquivos, roda `prettier --write --ignore-unknown`. O que for corrigido automaticamente entra no commit. Se sobrar qualquer erro de lint, o commit é bloqueado e os arquivos voltam ao estado anterior. Não use `git commit --no-verify` (nem `HUSKY=0`) para pular os guardrails.
+
+Em todo pull request, o workflow `.github/workflows/lint.yml` roda `npm run lint` e `npm run format:check` no projeto inteiro, com a versão do Node.js definida em `engines.node`. O PR só está pronto quando esse check passa.
+
+As actions do workflow são fixadas pelo SHA do commit, com a versão num comentário (`uses: actions/checkout@<sha> # v7.0.1`), para que uma tag movida não troque o código que roda. Não volte para tags como `@v7`. O Dependabot (`.github/dependabot.yml`) abre toda semana um PR único com as atualizações das actions.
 
 ## Lint
 
