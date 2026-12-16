@@ -22,7 +22,7 @@ export function ConfettiRain() {
   return done ? null : <ConfettiCanvas onComplete={() => setDone(true)} />;
 }
 
-function ConfettiCanvas({ onComplete }: { onComplete: () => void }) {
+function ConfettiCanvas({ onComplete }: Readonly<{ onComplete: () => void }>) {
   const width = useSyncExternalStore(subscribe, getWidth, getServerSize);
   const height = useSyncExternalStore(subscribe, getHeight, getServerSize);
 
