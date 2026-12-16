@@ -39,5 +39,7 @@ jobs:
       - name: ESLint (guardrails)
         run: npm run lint
 
+      # Runs even when ESLint fails, so one run reports both kinds of problems.
       - name: Prettier
+        if: ${{ !cancelled() }}
         run: npm run format:check

@@ -4,7 +4,7 @@ const CONTENTS_URL =
 async function fetchTotal(): Promise<number> {
   const response = await fetch(CONTENTS_URL, {
     next: { revalidate: 600 },
-    signal: AbortSignal.timeout(5000), 
+    signal: AbortSignal.timeout(5000),
   });
 
   const total = Number(response.headers.get("x-pagination-total-rows"));
