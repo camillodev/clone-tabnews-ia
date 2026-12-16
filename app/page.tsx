@@ -12,7 +12,7 @@ export default async function Home() {
       {/* Sizes follow the smaller of width and height so the page fits without scrolling */}
       <main className="mx-auto flex w-full max-w-[60rem] flex-1 flex-col items-center justify-center gap-[clamp(0.75rem,3.5dvh,2rem)] px-[clamp(1.25rem,5vw,3rem)] py-[clamp(0.75rem,3dvh,2rem)] text-center">
         <h1 className="font-display text-[clamp(1.75rem,min(9vw,12dvh),6.5rem)] leading-none font-extrabold tracking-[-0.035em] text-balance">
-          Cuidado: ideias em construção.
+          Cuidado: ideias.
         </h1>
         <p className="max-w-[34rem] text-[clamp(0.95rem,2.8dvh,1.25rem)] leading-normal text-balance">
           Ainda não há nada para ler aqui. O nosso clone do TabNews está sendo
