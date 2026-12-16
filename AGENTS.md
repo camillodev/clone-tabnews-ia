@@ -13,13 +13,25 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Vitest 4, ESLint 
 ## Estrutura
 
 ```
-app/
-  layout.tsx          layout raiz, fonte e metadados
-  page.tsx            página inicial
-  confetti-rain.tsx   animação de confete (componente de cliente)
-  tabnews.ts          consulta à API do TabNews
-  globals.css         Tailwind e tokens de cor (claro e escuro)
-tests/                testes do Vitest
+app/                     código da aplicação (App Router)
+  layout.tsx             layout raiz, fonte e metadados
+  page.tsx               página inicial
+  confetti-rain.tsx      animação de confete (componente de cliente)
+  tabnews.ts             consulta à API do TabNews
+  globals.css            Tailwind e tokens de cor (claro e escuro)
+tests/                   testes do Vitest
+.agents/skills/          skills de agentes instaladas no projeto (não edite)
+.claude/
+  skills/                links para cada skill de .agents/skills/, onde o Claude Code as encontra
+  settings.json          hooks do Claude Code
+  hooks/                 scripts dos hooks (lembrete da skill de React)
+skills-lock.json         origem e versão de cada skill instalada
+AGENTS.md                instruções para agentes (CLAUDE.md só importa este arquivo)
+.husky/pre-commit        roda lint-staged (.lintstagedrc.mjs) a cada commit
+.github/                 workflows de lint e testes em PRs e Dependabot das actions
+eslint.config.mjs        guardrails do lint
+vitest.config.mts        configuração dos testes
+next.config.ts           configuração do Next.js
 ```
 
 O alias `@/*` aponta para a raiz do projeto.
