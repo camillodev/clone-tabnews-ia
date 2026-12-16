@@ -9,7 +9,8 @@ Clone do [TabNews](https://www.tabnews.com.br) feito com Next.js. Por enquanto, 
 - TypeScript
 - Tailwind CSS 4
 - [react-confetti](https://github.com/alampros/react-confetti)
-- ESLint
+- ESLint e Prettier
+- Husky e lint-staged
 
 ## Como rodar
 
@@ -24,12 +25,14 @@ Abra [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Comando         | O que faz                       |
-| --------------- | ------------------------------- |
-| `npm run dev`   | Servidor de desenvolvimento     |
-| `npm run build` | Gera a versão de produção       |
-| `npm start`     | Roda a versão gerada no build   |
-| `npm run lint`  | Verifica o código com ESLint    |
+| Comando                | O que faz                     |
+| ---------------------- | ----------------------------- |
+| `npm run dev`          | Servidor de desenvolvimento   |
+| `npm run build`        | Gera a versão de produção     |
+| `npm start`            | Roda a versão gerada no build |
+| `npm run lint`         | Verifica o código com ESLint  |
+| `npm run format`       | Formata o código com Prettier |
+| `npm run format:check` | Confere a formatação          |
 
 ## Estrutura
 
@@ -41,7 +44,3 @@ app/
   tabnews.ts    consulta à API pública do TabNews
   globals.css   cores e estilos globais
 ```
-
-## Atenção antes de publicar
-
-O Next.js 16.2.12 tem vulnerabilidades conhecidas, incluindo execução remota de código ([GHSA-2464-fhr4-w9xw](https://github.com/advisories/GHSA-2464-fhr4-w9xw) e [GHSA-673q-mjm6-r5xr](https://github.com/advisories/GHSA-673q-mjm6-r5xr), corrigidas na 16.4.1). Atualize antes de colocar o projeto no ar. Rode `npm audit` para ver a lista completa.

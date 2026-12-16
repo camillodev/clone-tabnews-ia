@@ -10,7 +10,9 @@ async function fetchTotal(): Promise<number> {
   const total = Number(response.headers.get("x-pagination-total-rows"));
 
   if (!response.ok || !Number.isInteger(total) || total <= 0) {
-    throw new Error(`TabNews API returned no total (status ${response.status})`);
+    throw new Error(
+      `TabNews API returned no total (status ${response.status})`,
+    );
   }
 
   return total;

@@ -1,0 +1,7 @@
+# Third-party agent skills, kept as installed
+.agents/
+.claude/
+skills-lock.json
+
+# Lock files
+package-lock.json
