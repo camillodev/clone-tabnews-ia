@@ -1,0 +1,78 @@
+.votes {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.button svg {
+  width: 1.5rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.up:hover,
+.up:focus-visible {
+  border-color: var(--up);
+  color: var(--up);
+}
+
+.down:hover,
+.down:focus-visible {
+  border-color: var(--down);
+  color: var(--down);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.up[aria-pressed="true"] {
+  border-color: var(--up);
+  background: var(--up);
+  color: var(--ground);
+}
+
+.down[aria-pressed="true"] {
+  border-color: var(--down);
+  background: var(--down);
+  color: var(--ground);
+}
+
+.count {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.count span {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .count span {
+    animation: pop 0.25s ease-out;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(1.4);
+  }
+}

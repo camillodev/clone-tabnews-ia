@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# clone-tabnews-ia
 
-## Getting Started
+Clone do [TabNews](https://www.tabnews.com.br) feito com Next.js. Por enquanto, um "Olá, mundo" em formato de post, com botões de voto (o voto não é salvo).
 
-First, run the development server:
+## Tecnologias
+
+- [Next.js](https://nextjs.org) 16.2.12 (App Router)
+- React 19
+- TypeScript
+- CSS Modules
+- ESLint
+
+## Como rodar
+
+Requer Node.js 20.9 ou superior.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Comando         | O que faz                       |
+| --------------- | ------------------------------- |
+| `npm run dev`   | Servidor de desenvolvimento     |
+| `npm run build` | Gera a versão de produção       |
+| `npm start`     | Roda a versão gerada no build   |
+| `npm run lint`  | Verifica o código com ESLint    |
 
-## Learn More
+## Estrutura
 
-To learn more about Next.js, take a look at the following resources:
+```
+app/
+  layout.tsx    layout raiz, fontes e metadados
+  page.tsx      página inicial
+  votes.tsx     botões de voto (componente de cliente)
+  globals.css   cores e estilos globais
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Atenção antes de publicar
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O Next.js 16.2.12 tem vulnerabilidades conhecidas, incluindo execução remota de código ([GHSA-2464-fhr4-w9xw](https://github.com/advisories/GHSA-2464-fhr4-w9xw) e [GHSA-673q-mjm6-r5xr](https://github.com/advisories/GHSA-673q-mjm6-r5xr), corrigidas na 16.4.1). Atualize antes de colocar o projeto no ar. Rode `npm audit` para ver a lista completa.
