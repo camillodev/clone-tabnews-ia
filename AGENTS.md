@@ -15,7 +15,7 @@ Ainda não existem banco de dados, autenticação, criação de posts, comentár
 - Next.js 16.2.12 (App Router, Turbopack)
 - React 19.2.4
 - TypeScript
-- CSS Modules e CSS puro (sem Tailwind)
+- Tailwind CSS 4 (CSS embutido no HTML via `experimental.inlineCss`)
 - react-confetti
 - ESLint 9 com `eslint-config-next`
 - npm
@@ -25,15 +25,15 @@ Ainda não existem banco de dados, autenticação, criação de posts, comentár
 
 ```
 app/
-  layout.tsx          layout raiz, fontes (Bricolage Grotesque e Figtree) e metadados
+  layout.tsx          layout raiz, fonte dos títulos (Bricolage Grotesque) e metadados
   page.tsx            página inicial
-  page.module.css     estilos da página inicial
   confetti-rain.tsx   animação de confete (componente de cliente)
   tabnews.ts          consulta à API pública do TabNews
-  globals.css         variáveis de cor (claro e escuro) e estilos globais
+  globals.css         Tailwind, variáveis de cor (claro e escuro) e tema
   icon.svg            favicon
 public/               arquivos estáticos (vazia e fora do git)
 next.config.ts        configuração do Next.js
+postcss.config.mjs    plugin do Tailwind
 eslint.config.mjs     configuração do ESLint
 .agents/skills/       skills de agentes (com link em .claude/skills/)
 skills-lock.json      origem e versão das skills instaladas
@@ -60,6 +60,7 @@ Antes de dar uma mudança por concluída, rode `npm run lint` e `npm run build`.
 - Textos da interface e documentação em português do Brasil.
 - Todos os arquivos devem ser em inglês.
 - Componentes são Server Components por padrão. Use `"use client"` só onde houver interatividade, como em `app/confetti-rain.tsx`.
-- Cores vêm das variáveis de `app/globals.css`, que já cobrem o modo escuro.
+- Estilos com classes do Tailwind. Cores pelos tokens de `app/globals.css` (`bg-ground`, `text-ink` etc.), que já cobrem o modo escuro.
+- Uma única fonte web (`font-display`, em títulos e números). O texto usa a fonte do sistema.
 - Ao escrever ou revisar código React, consulte a skill `vercel-react-best-practices`.
 

@@ -1,14 +1,9 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({
-  variable: "--font-display",
-  subsets: ["latin"],
-});
-
-const body = Figtree({
-  variable: "--font-body",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
 });
 
@@ -23,8 +18,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR" className={`${display.variable} ${body.variable}`}>
-      <body>{children}</body>
+    <html lang="pt-BR" className={bricolage.variable}>
+      <body className="flex min-h-dvh flex-col bg-ground font-sans text-ink antialiased">
+        {children}
+      </body>
     </html>
   );
 }

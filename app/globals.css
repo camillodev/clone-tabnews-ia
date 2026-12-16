@@ -1,3 +1,6 @@
+/* Scan only app/, so class names mentioned in docs and agent skills are not generated */
+@import "tailwindcss" source(".");
+
 :root {
   --ground: #f3f6fa;
   --ink: #152033;
@@ -17,18 +20,12 @@
   }
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
-  background: var(--ground);
-  color: var(--ink);
-  font-family: var(--font-body), system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+@theme inline {
+  --color-ground: var(--ground);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-warning: var(--warning);
+  --color-warning-ink: var(--warning-ink);
+  --font-display: var(--font-bricolage), system-ui, sans-serif;
 }

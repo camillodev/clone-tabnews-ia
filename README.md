@@ -7,7 +7,7 @@ Clone do [TabNews](https://www.tabnews.com.br) feito com Next.js. Por enquanto, 
 - [Next.js](https://nextjs.org) 16.2.12 (App Router)
 - React 19
 - TypeScript
-- CSS Modules
+- Tailwind CSS 4
 - [react-confetti](https://github.com/alampros/react-confetti)
 - ESLint
 
