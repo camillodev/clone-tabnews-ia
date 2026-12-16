@@ -1,5 +1,6 @@
 import js from "@eslint/js";
 import eslintComments from "@eslint-community/eslint-plugin-eslint-comments/configs";
+import vitest from "@vitest/eslint-plugin";
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
@@ -238,6 +239,17 @@ const reactRules = {
   },
 };
 
+const tests = {
+  files: ["tests/**/*.test.ts"],
+  plugins: { vitest },
+  rules: {
+    ...vitest.configs.recommended.rules,
+    "vitest/consistent-test-it": ["error", { fn: "it" }],
+    "vitest/no-focused-tests": "error",
+    "vitest/no-disabled-tests": "error",
+  },
+};
+
 const lintDiscipline = {
   linterOptions: { reportUnusedDisableDirectives: "error" },
   rules: {
@@ -289,6 +301,7 @@ const eslintConfig = defineConfig([
   typescript,
   architecture,
   componentRestrictions,
+  tests,
   lintDiscipline,
   prettier,
   // Override default ignores of eslint-config-next.
