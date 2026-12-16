@@ -62,5 +62,5 @@ Antes de dar uma mudança por concluída, rode `npm run lint` e `npm run build`.
 - Componentes são Server Components por padrão. Use `"use client"` só onde houver interatividade, como em `app/confetti-rain.tsx`.
 - Estilos com classes do Tailwind. Cores pelos tokens de `app/globals.css` (`bg-ground`, `text-ink` etc.), que já cobrem o modo escuro.
 - Uma única fonte web (`font-display`, em títulos e números). O texto usa a fonte do sistema.
-- Ao escrever ou revisar código React, consulte a skill `vercel-react-best-practices`.
+- **Obrigatório:** antes de criar, editar ou revisar qualquer arquivo `.tsx`, `.jsx` ou `.ts`, invoque a skill `vercel-react-best-practices` (ferramenta Skill), leia as regras que se aplicam e confira a mudança com elas. Citar a skill de memória ou ler só o índice não conta. O hook em `.claude/settings.json` lembra disso.
 
