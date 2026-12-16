@@ -24,7 +24,7 @@ export default async function Home() {
             "O total de publicações do TabNews está indisponível no momento."
           ) : (
             <>
-              <strong className="block font-display text-[clamp(2rem,10dvh,4.5rem)] leading-[1.1] text-ink tabular-nums">
+              <strong className="block font-display text-[clamp(2rem,10dvh,4.5rem)] leading-[1.1] font-extrabold text-ink tabular-nums">
                 {numberFormat.format(total)}
               </strong>
               conteúdos já publicados no TabNews

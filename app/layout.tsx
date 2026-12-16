@@ -5,6 +5,8 @@ import "./globals.css";
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
+  // the only weight in use (title and total)
+  weight: "800",
 });
 
 export const metadata: Metadata = {

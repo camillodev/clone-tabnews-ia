@@ -16,12 +16,18 @@ const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function ConfettiRain() {
-  const width = useSyncExternalStore(subscribe, getWidth, getServerSize);
-  const height = useSyncExternalStore(subscribe, getHeight, getServerSize);
   const [done, setDone] = useState(false);
 
+  // Unmounting the canvas also drops the resize listeners
+  return done ? null : <ConfettiCanvas onComplete={() => setDone(true)} />;
+}
+
+function ConfettiCanvas({ onComplete }: { onComplete: () => void }) {
+  const width = useSyncExternalStore(subscribe, getWidth, getServerSize);
+  const height = useSyncExternalStore(subscribe, getHeight, getServerSize);
+
   // width is 0 on the server, so window is only read in the browser
-  if (done || width === 0 || prefersReducedMotion()) return null;
+  if (width === 0 || prefersReducedMotion()) return null;
 
   return (
     <Confetti
@@ -31,7 +37,7 @@ export function ConfettiRain() {
       numberOfPieces={400}
       tweenDuration={1500}
       recycle={false}
-      onConfettiComplete={() => setDone(true)}
+      onConfettiComplete={onComplete}
       style={{ position: "fixed" }}
     />
   );
