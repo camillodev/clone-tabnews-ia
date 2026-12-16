@@ -3,10 +3,8 @@
   --ink: #152033;
   --muted: #55627a;
   --line: #d3dbe7;
-  --bar: #152033;
-  --bar-ink: #ffffff;
-  --up: #1769e0;
-  --down: #c2334d;
+  --warning: #ffc400;
+  --warning-ink: #152033;
   color-scheme: light dark;
 }
 
@@ -16,9 +14,6 @@
     --ink: #e8eef8;
     --muted: #9aa8c0;
     --line: #29374f;
-    --bar: #1a263a;
-    --up: #6ea8ff;
-    --down: #ff7b92;
   }
 }
 

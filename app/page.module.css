@@ -1,54 +1,63 @@
-.topbar {
-  background: var(--bar);
-  color: var(--bar-ink);
-  padding: 1rem clamp(1.25rem, 5vw, 3rem);
-}
-
-.brand {
-  font-family: var(--font-display), system-ui, sans-serif;
-  font-weight: 700;
-}
-
+/* Sizes follow the smaller of width and height so the page fits without scrolling */
 .main {
   flex: 1;
-  display: grid;
-  align-content: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  padding: 3rem clamp(1.25rem, 5vw, 3rem);
-}
-
-.post {
-  display: grid;
-  grid-template-columns: auto minmax(0, 44rem);
-  gap: clamp(1rem, 4vw, 3rem);
-  align-items: start;
+  gap: clamp(0.75rem, 3.5dvh, 2rem);
+  width: min(100%, 60rem);
+  margin-inline: auto;
+  padding: clamp(0.75rem, 3dvh, 2rem) clamp(1.25rem, 5vw, 3rem);
+  text-align: center;
 }
 
 .title {
   font-family: var(--font-display), system-ui, sans-serif;
-  font-size: clamp(3rem, 11vw, 8rem);
+  font-size: clamp(1.75rem, min(9vw, 12dvh), 6.5rem);
   font-weight: 800;
-  line-height: 0.95;
+  line-height: 1;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-.byline {
-  margin-top: 1.25rem;
+.lead {
+  max-width: 34rem;
+  font-size: clamp(0.95rem, 2.8dvh, 1.25rem);
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.stat {
+  width: min(100%, 34rem);
+  padding-top: clamp(0.75rem, 3dvh, 2rem);
+  border-top: 1px solid var(--line);
   color: var(--muted);
 }
 
-.text {
-  margin-top: 1.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-  max-width: 34rem;
-  font-size: 1.2rem;
-  line-height: 1.6;
+.total {
+  display: block;
+  color: var(--ink);
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(2rem, 10dvh, 4.5rem);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
 }
 
-.text code {
-  color: var(--up);
-  font-size: 0.95em;
-  overflow-wrap: anywhere;
+.link {
+  padding: clamp(0.5rem, 2dvh, 0.9rem) 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--warning);
+  color: var(--warning-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }

@@ -1,6 +1,6 @@
 # clone-tabnews-ia
 
-Clone do [TabNews](https://www.tabnews.com.br) feito com Next.js. Por enquanto, um "Olá, mundo" em formato de post, com botões de voto (o voto não é salvo).
+Clone do [TabNews](https://www.tabnews.com.br) feito com Next.js. Por enquanto, uma página "em construção" com confete, o total de conteúdos publicados no TabNews (lido da API pública) e um link para o site oficial.
 
 ## Tecnologias
 
@@ -8,6 +8,7 @@ Clone do [TabNews](https://www.tabnews.com.br) feito com Next.js. Por enquanto, 
 - React 19
 - TypeScript
 - CSS Modules
+- [react-confetti](https://github.com/alampros/react-confetti)
 - ESLint
 
 ## Como rodar
@@ -36,7 +37,8 @@ Abra [http://localhost:3000](http://localhost:3000).
 app/
   layout.tsx    layout raiz, fontes e metadados
   page.tsx      página inicial
-  votes.tsx     botões de voto (componente de cliente)
+  confetti-rain.tsx  animação de confete (componente de cliente)
+  tabnews.ts    consulta à API pública do TabNews
   globals.css   cores e estilos globais
 ```
 

@@ -6,9 +6,9 @@ Fazer um clone do [TabNews](https://www.tabnews.com.br), um site de conteúdo e 
 
 ## Estado atual
 
-Há uma única página: um "Olá, mundo!" em formato de post, com botões de voto. O voto alterna o contador entre 0, 1 e 2, vive só no estado do componente e some ao recarregar.
+Há uma única página, "em construção", com confete ao carregar, o total de conteúdos publicados no TabNews e um link para o site oficial. O total vem de `https://www.tabnews.com.br/api/v1/contents` (cabeçalho `x-pagination-total-rows`, só publicações raiz, sem comentários), com cache de 10 minutos.
 
-Ainda não existem banco de dados, autenticação, criação de posts, comentários, lista de publicações, API nem testes automatizados.
+Ainda não existem banco de dados, autenticação, criação de posts, comentários, lista de publicações, API própria nem testes automatizados.
 
 ## Stack
 
@@ -16,6 +16,7 @@ Ainda não existem banco de dados, autenticação, criação de posts, comentár
 - React 19.2.4
 - TypeScript
 - CSS Modules e CSS puro (sem Tailwind)
+- react-confetti
 - ESLint 9 com `eslint-config-next`
 - npm
 - Node.js 20.9 ou superior
@@ -27,8 +28,8 @@ app/
   layout.tsx          layout raiz, fontes (Bricolage Grotesque e Figtree) e metadados
   page.tsx            página inicial
   page.module.css     estilos da página inicial
-  votes.tsx           botões de voto (componente de cliente)
-  votes.module.css    estilos dos botões
+  confetti-rain.tsx   animação de confete (componente de cliente)
+  tabnews.ts          consulta à API pública do TabNews
   globals.css         variáveis de cor (claro e escuro) e estilos globais
   icon.svg            favicon
 public/               arquivos estáticos (vazia e fora do git)
@@ -58,11 +59,7 @@ Antes de dar uma mudança por concluída, rode `npm run lint` e `npm run build`.
 
 - Textos da interface e documentação em português do Brasil.
 - Todos os arquivos devem ser em inglês.
-- Componentes são Server Components por padrão. Use `"use client"` só onde houver interatividade, como em `app/votes.tsx`.
+- Componentes são Server Components por padrão. Use `"use client"` só onde houver interatividade, como em `app/confetti-rain.tsx`.
 - Cores vêm das variáveis de `app/globals.css`, que já cobrem o modo escuro.
 - Ao escrever ou revisar código React, consulte a skill `vercel-react-best-practices`.
 
-## Pontos de atenção
-
-- **Segurança:** o Next.js 16.2.12 tem vulnerabilidades conhecidas, incluindo execução remota de código ([GHSA-2464-fhr4-w9xw](https://github.com/advisories/GHSA-2464-fhr4-w9xw) e [GHSA-673q-mjm6-r5xr](https://github.com/advisories/GHSA-673q-mjm6-r5xr), corrigidas na 16.4.1). A versão foi escolhida de propósito para acompanhar o curso, então confirme com a pessoa responsável antes de mudá-la.
-- **Turbopack:** `turbopack.root` está fixado em `next.config.ts` porque um `package-lock.json` fora do projeto fazia o Next.js escolher a raiz errada. Não remova.

@@ -13,8 +13,8 @@ const body = Figtree({
 });
 
 export const metadata: Metadata = {
-  title: "Olá, mundo | clone-tabnews-ia",
-  description: "O primeiro post de um clone do TabNews feito com Next.js.",
+  title: "Em construção | clone-tabnews-ia",
+  description: "Clone do TabNews em construção, feito com Next.js.",
 };
 
 export default function RootLayout({
